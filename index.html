@@ -5,128 +5,181 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Крузик на денёк</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1a120c">
+<meta name="theme-color" content="#E8650E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,800;1,600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#1a120c; --bg2:#241810; --ink:#f4e9dc; --muted:#c9b39a;
-    --accent:#e08a3c; --accent-ink:#1a120c; --line:rgba(244,233,220,.14);
+    --orange:#E8650E; --cream:#FDF3E6; --graphite:#3E3D3B; --graphite2:#4A4946;
+    --ink:#2E2D2B; --white:#FFFFFF; --soft:#CFC8BE;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:Manrope,system-ui,sans-serif; line-height:1.5;
-    background-image:radial-gradient(120% 60% at 50% 0%, #3a2414 0%, var(--bg) 60%);
-    min-height:100vh;
-  }
-  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  body{background:var(--cream);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  .caps{text-transform:uppercase;letter-spacing:.02em}
 
-  header{padding:64px 0 36px;text-align:center}
-  .kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);opacity:0}
-  h1{
-    font-family:Montserrat,system-ui,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;
-    font-size:clamp(32px,8vw,72px);line-height:1.05;margin:0 0 18px;opacity:0
-  }
-  h1 em{font-style:normal;color:var(--accent)}
-  .sub{font-size:clamp(17px,3.6vw,21px);color:var(--muted);opacity:0}
-  .leaf{display:inline-block;margin:0 .25em;transform:translateY(-1px)}
-  .fade{animation:fade .9s ease forwards}
-  .d1{animation-delay:.1s}.d2{animation-delay:.35s}.d3{animation-delay:.6s}
-  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  /* HERO */
+  .hero{background:var(--orange);color:var(--white);padding:52px 0 34px;overflow:hidden}
+  .hero h1{font-weight:600;font-size:clamp(30px,7.4vw,64px);line-height:1.08;letter-spacing:.01em;text-transform:uppercase;max-width:14ch}
+  .hero .sub{margin-top:14px;font-size:clamp(15px,3.6vw,19px);opacity:.92}
+  .sketch{display:block;width:100%;max-width:760px;margin:30px auto 0;height:auto;overflow:visible}
+  @media (max-width:520px){.sketch{width:calc(100% + 24px);margin-left:-12px}}
+  .sketch .l{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .sketch .t{stroke-width:1}
+  .sketch .g{fill:none;stroke:rgba(255,255,255,.55);stroke-width:.8;stroke-dasharray:4 4}
+  .sketch text{fill:#fff;font:500 12px Inter,sans-serif;letter-spacing:.08em}
+  .sketch .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s ease forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .model{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+  .hero .btn{margin-top:26px}
 
-  .all{
-    display:flex;justify-content:center;margin:30px 0 0;opacity:0
-  }
-  .btn{
-    appearance:none;border:0;cursor:pointer;font:600 15px/1 Manrope,sans-serif;
-    display:inline-flex;align-items:center;gap:10px;
-    padding:15px 24px;border-radius:999px;text-decoration:none;
-    background:var(--accent);color:var(--accent-ink);
-    box-shadow:0 8px 30px rgba(224,138,60,.28);transition:transform .15s ease, filter .15s;
-  }
-  .btn:active{transform:scale(.97)}
-  .btn:hover{filter:brightness(1.06)}
-  .btn svg{width:18px;height:18px}
+  .btn{appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+       padding:15px 26px;font:500 14px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;transition:filter .15s, transform .15s}
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:16px;height:16px}
+  .btn-white{background:var(--white);color:var(--ink)}
+  .btn-orange{background:var(--orange);color:var(--white);width:100%;padding:20px}
+  .btn-orange:hover,.btn-white:hover{filter:brightness(1.05)}
+  .btn-line{background:var(--cream);color:var(--ink);padding:12px 18px;font-size:12px}
 
-  .grid{columns:2 320px;column-gap:14px;padding:20px 0 40px}
-  figure{
-    break-inside:avoid;margin:0 0 14px;position:relative;border-radius:14px;overflow:hidden;
-    background:var(--bg2);opacity:0;transform:translateY(16px);transition:opacity .8s ease, transform .8s ease
-  }
-  figure.in{opacity:1;transform:none}
-  figure img{display:block;width:100%;height:auto;cursor:zoom-in}
-  .dl{
-    position:absolute;right:10px;bottom:10px;
-    display:inline-flex;align-items:center;gap:8px;
-    padding:10px 14px;border-radius:999px;border:0;cursor:pointer;
-    font:600 13px/1 Manrope,sans-serif;color:var(--ink);
-    background:rgba(26,18,12,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  }
-  .dl svg{width:16px;height:16px}
-  .num{
-    position:absolute;left:12px;top:10px;font:600 13px Montserrat,sans-serif;letter-spacing:.04em;
-    color:rgba(244,233,220,.85);text-shadow:0 1px 8px rgba(0,0,0,.5)
-  }
+  /* INTRO */
+  .intro{padding:44px 0 28px}
+  .intro h2{font-weight:500;font-size:clamp(18px,4.4vw,24px);text-transform:uppercase;line-height:1.25}
+  .intro p{margin-top:12px;font-size:14px;color:#55524d;max-width:46ch}
 
-  footer{text-align:center;padding:10px 0 70px;color:var(--muted)}
-  footer .sig{font-family:Montserrat,sans-serif;font-weight:600;font-size:20px;color:var(--ink);margin-top:6px}
-  .hint{font-size:13px;opacity:.7;margin-top:18px}
+  /* GRID */
+  .grid{display:grid;grid-template-columns:1fr;gap:14px;padding-bottom:28px}
+  @media (min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--graphite);color:var(--white);opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s ease}
+  .card.in{opacity:1;transform:none}
+  .card img{display:block;width:100%;height:auto;cursor:zoom-in}
+  .card .row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 16px}
+  .num{font-weight:700;font-size:56px;line-height:.9;color:var(--orange);letter-spacing:-.03em}
+  .num small{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--soft);margin-bottom:6px}
+
+  .all{padding:6px 0 40px}
+
+  /* FOOTER */
+  footer{background:var(--graphite);color:var(--white);padding:40px 0 calc(40px + env(safe-area-inset-bottom))}
+  footer .big{font-weight:500;font-size:clamp(18px,4.4vw,24px);text-transform:uppercase;line-height:1.25}
+  footer .sig{margin-top:10px;color:var(--soft);font-size:14px}
+  footer .mini{display:block;width:180px;margin-top:26px;opacity:.5}
+  footer .mini .l{stroke:#fff}
 
   /* lightbox */
-  .lb{position:fixed;inset:0;background:rgba(10,7,4,.94);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+  .lb{position:fixed;inset:0;background:rgba(30,29,27,.96);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
   .lb.open{display:flex}
-  .lb img{max-width:100%;max-height:calc(100vh - 110px);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-  .lb .bar{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}
-  .ghost{background:rgba(244,233,220,.12);color:var(--ink);box-shadow:none}
-  .nav{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;
-       background:rgba(244,233,220,.1);color:var(--ink);font-size:22px;cursor:pointer}
-  .prev{left:10px}.next{right:10px}
-  .close{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:0;
-         background:rgba(244,233,220,.12);color:var(--ink);font-size:22px;cursor:pointer}
-  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;
-         background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;
-         transition:.3s;z-index:20;pointer-events:none}
+  .lb img{max-width:100%;max-height:calc(100vh - 120px)}
+  .lb .bar{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center}
+  .circ{position:fixed;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .prev{left:12px;top:50%;transform:translateY(-50%);background:var(--graphite2);color:#fff}
+  .next{right:12px;top:50%;transform:translateY(-50%);background:var(--orange);color:#fff}
+  .close{top:max(14px,env(safe-area-inset-top));right:14px;background:var(--graphite2);color:#fff}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;
+         padding:12px 18px;font-size:13px;text-transform:uppercase;letter-spacing:.03em;transition:.3s;z-index:20;pointer-events:none}
   .toast.show{opacity:1;transform:translateX(-50%)}
-  @media (max-width:520px){
-    header{padding:48px 0 24px}
-    .grid{columns:1}
-  }
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.kicker,h1,.sub,.all,figure{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1;transform:none}.sketch .draw{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Угнала у&nbsp;тебя Крузик на&nbsp;денёк</h1>
+    <p class="sub">Не ревнуй, только фоткались</p>
+
+    <svg class="sketch" viewBox="0 0 600 236" aria-label="Скетч Крузика">
+      <!-- construction / blueprint lines -->
+      <g class="g">
+        <path d="M0 199 H600"/>
+        <path d="M130 120 V222"/><path d="M455 120 V222"/>
+        <path d="M33 150 V230"/><path d="M532 140 V230"/>
+        <path d="M300 30 V199"/>
+        <path d="M560 47 H590"/><path d="M560 199 H590"/>
+      </g>
+      <g class="l t">
+        <path d="M134 216 H451"/><path d="M134 216 l6 -3 M134 216 l6 3 M451 216 l-6 -3 M451 216 l-6 3"/>
+        <path d="M37 227 H528"/><path d="M37 227 l6 -3 M37 227 l6 3 M528 227 l-6 -3 M528 227 l-6 3"/>
+        <path d="M584 51 V195"/><path d="M584 51 l-3 6 M584 51 l3 6 M584 195 l-3 -6 M584 195 l3 -6"/>
+      </g>
+      <text x="270" y="212">2 685</text>
+      <text x="300" y="234" text-anchor="middle">4 510 ММ</text>
+      <text x="572" y="128" transform="rotate(-90 572 128)" text-anchor="middle">1 477</text>
+
+      <!-- body -->
+      <g class="l">
+        <path class="draw" pathLength="1" d="M92 170 L52 170 Q36 168 34 152 L33 136 Q34 124 48 119 L118 108 Q170 100 214 96 L280 54 Q290 48 305 47 L410 48 Q432 50 448 60 L506 88 L520 90 Q528 96 528 108 L530 140 Q532 162 518 170 L495 170 A40 40 0 0 0 415 170 L170 170 A40 40 0 0 0 90 170 Z"/>
+        <!-- greenhouse -->
+        <path class="draw" pathLength="1" d="M222 100 L282 60 Q290 55 302 55 L405 55 Q425 57 440 66 L478 92 Q470 95 455 95 Z"/>
+        <path class="draw" pathLength="1" d="M338 55 L342 98"/>
+        <path class="draw" pathLength="1" d="M416 56 L430 96"/>
+        <path class="draw" pathLength="1" d="M424 58 L440 96"/>
+        <!-- doors & lines -->
+        <path class="draw t" pathLength="1" d="M206 101 Q204 140 210 170"/>
+        <path class="draw t" pathLength="1" d="M342 99 L345 170"/>
+        <path class="draw t" pathLength="1" d="M440 97 Q452 118 432 140"/>
+        <path class="draw" pathLength="1" d="M48 124 Q280 110 526 102"/>
+        <path class="draw t" pathLength="1" d="M178 152 Q300 146 410 147"/>
+        <path class="draw t" pathLength="1" d="M296 117 h20 M408 113 h18"/>
+        <!-- mirror -->
+        <path class="draw" pathLength="1" d="M226 101 Q220 90 233 88 L245 92 Q247 100 236 102 Z"/>
+        <!-- headlight / front -->
+        <path class="draw" pathLength="1" d="M40 122 L110 110 Q104 124 86 128 L44 132 Z"/>
+        <path class="draw t" pathLength="1" d="M36 139 L70 137 M36 146 L64 144"/>
+        <circle class="draw t" pathLength="1" cx="50" cy="157" r="4"/>
+        <!-- taillight -->
+        <path class="draw" pathLength="1" d="M500 90 L526 98 L527 116 Q512 112 496 100 Z"/>
+        <path class="draw t" pathLength="1" d="M520 150 L531 150"/>
+        <!-- wheels -->
+        <g transform="translate(130 168)">
+          <circle class="draw" pathLength="1" r="31"/><circle class="draw t" pathLength="1" r="22"/><circle class="draw t" pathLength="1" r="5"/>
+          <path class="draw t" pathLength="1" d="M0 -6 V-21 M5.7 -1.9 L20 -6.5 M3.5 4.9 L12.3 17 M-3.5 4.9 L-12.3 17 M-5.7 -1.9 L-20 -6.5"/>
+        </g>
+        <g transform="translate(455 168)">
+          <circle class="draw" pathLength="1" r="31"/><circle class="draw t" pathLength="1" r="22"/><circle class="draw t" pathLength="1" r="5"/>
+          <path class="draw t" pathLength="1" d="M0 -6 V-21 M5.7 -1.9 L20 -6.5 M3.5 4.9 L12.3 17 M-3.5 4.9 L-12.3 17 M-5.7 -1.9 L-20 -6.5"/>
+        </g>
+      </g>
+    </svg>
+
+    <div class="model"><span>Chevrolet Cruze · хэтчбек</span><span>Крузик</span></div>
+
+    <button class="btn btn-white" id="dlTop">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      Скачать все фото
+    </button>
+  </div>
+</section>
+
+<section class="intro">
+  <div class="wrap">
+    <h2>Фотосессия Крузика</h2>
+    <p>7 кадров. Нажми на фото, чтобы открыть крупно, или сразу сохрани к себе.</p>
+  </div>
+</section>
+
 <div class="wrap">
-  <header>
-    <h1 class="fade d2">Угнала у тебя <em>Крузик</em> на&nbsp;денёк</h1>
-    <p class="sub fade d3">Не ревнуй, только фоткались <span class="leaf">🍂</span></p>
-    <div class="all fade d3" style="animation-delay:.85s">
-      <button class="btn" id="dlAll">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-        Скачать все фото
-      </button>
-    </div>
-  </header>
-
   <main class="grid" id="grid"></main>
-
-  <footer>
-    <div>Вернула в целости и сохранности.</div>
-    <div class="sig">С любовью ♥</div>
-    <div class="hint">Нажми на фото, чтобы открыть его крупно</div>
-  </footer>
+  <div class="all">
+    <button class="btn btn-orange" id="dlAll">Скачать все фото</button>
+  </div>
 </div>
 
+<footer>
+  <div class="wrap">
+    <div class="big">Вернула в целости<br>и сохранности</div>
+    <div class="sig">С любовью ♥</div>
+  </div>
+</footer>
+
 <div class="lb" id="lb" aria-hidden="true">
-  <button class="close" id="lbClose" aria-label="Закрыть">×</button>
-  <button class="nav prev" id="lbPrev" aria-label="Назад">‹</button>
+  <button class="circ close" id="lbClose" aria-label="Закрыть">×</button>
+  <button class="circ prev" id="lbPrev" aria-label="Назад">‹</button>
   <img id="lbImg" alt="">
-  <button class="nav next" id="lbNext" aria-label="Вперёд">›</button>
-  <div class="bar"><button class="btn" id="lbDl">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-    Скачать</button></div>
+  <button class="circ next" id="lbNext" aria-label="Вперёд">›</button>
+  <div class="bar"><button class="btn btn-white" id="lbDl">Скачать</button></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -134,45 +187,38 @@
 const N = 7;
 const photos = Array.from({length:N},(_,i)=>{
   const n = String(i+1).padStart(2,'0');
-  return {src:`photos/kruzik_${n}.jpg`, name:`Крузик_${n}.jpg`};
+  return {n, src:`photos/kruzik_${n}.jpg`, name:`Крузик_${n}.jpg`};
 });
-const dlIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
 
 const grid = document.getElementById('grid');
 photos.forEach((p,i)=>{
-  const f = document.createElement('figure');
-  f.innerHTML = `<img src="${p.src}" alt="Крузик, кадр ${i+1}" loading="${i<2?'eager':'lazy'}">
-    <span class="num">№ ${i+1}</span>
-    <button class="dl" aria-label="Скачать фото ${i+1}">${dlIcon}Скачать</button>`;
-  f.querySelector('img').onclick = ()=>openLb(i);
-  f.querySelector('.dl').onclick = e=>{e.stopPropagation(); download([p]);};
-  grid.appendChild(f);
+  const c = document.createElement('article');
+  c.className = 'card';
+  c.innerHTML = `<img src="${p.src}" alt="Крузик, кадр ${i+1}" loading="${i<2?'eager':'lazy'}">
+    <div class="row"><div class="num"><small>КАДР</small>${p.n}</div>
+    <button class="btn btn-line">Скачать</button></div>`;
+  c.querySelector('img').onclick = ()=>openLb(i);
+  c.querySelector('.btn').onclick = ()=>download([p]);
+  grid.appendChild(c);
 });
 
-const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('figure').forEach(f=>io.observe(f));
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.card').forEach(c=>io.observe(c));
 
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600)}
-
-async function toFile(p){
-  const r = await fetch(p.src); const b = await r.blob();
-  return new File([b], p.name, {type:'image/jpeg'});
-}
-function isTouch(){return matchMedia('(pointer:coarse)').matches}
+async function toFile(p){const b = await (await fetch(p.src)).blob();return new File([b], p.name, {type:'image/jpeg'})}
+const isTouch = ()=>matchMedia('(pointer:coarse)').matches;
 
 async function download(list){
-  // На телефоне: системное меню «Сохранить изображение» → сразу в Фото
   if (isTouch() && navigator.canShare) {
     try{
       const files = await Promise.all(list.map(toFile));
       if (navigator.canShare({files})) { await navigator.share({files}); return; }
     }catch(e){ if (e && e.name==='AbortError') return; }
   }
-  // На компьютере: обычное скачивание
   for (const p of list){
     try{
-      const f = await toFile(p);
-      const url = URL.createObjectURL(f);
+      const f = await toFile(p), url = URL.createObjectURL(f);
       const a = document.createElement('a'); a.href=url; a.download=p.name;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),4000);
@@ -181,9 +227,9 @@ async function download(list){
   }
   toast(list.length>1 ? 'Все фото скачиваются' : 'Фото скачивается');
 }
+document.getElementById('dlTop').onclick = ()=>download(photos);
 document.getElementById('dlAll').onclick = ()=>download(photos);
 
-// lightbox
 let cur = 0;
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg');
 function openLb(i){cur=i;lbImg.src=photos[i].src;lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
