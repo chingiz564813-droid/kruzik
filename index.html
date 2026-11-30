@@ -26,9 +26,9 @@
   .hero .sub{margin-top:14px;font-size:clamp(15px,3.6vw,19px);opacity:.92}
   .sketch{display:block;width:100%;max-width:760px;margin:30px auto 0;height:auto;overflow:visible}
   @media (max-width:520px){.sketch{width:calc(100% + 24px);margin-left:-12px}}
-  .sketch .l{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .sketch .l *{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
   .sketch .t{stroke-width:1}
-  .sketch .g{fill:none;stroke:rgba(255,255,255,.55);stroke-width:.8;stroke-dasharray:4 4}
+  .sketch .g, .sketch .l .g{fill:none;stroke:rgba(255,255,255,.55);stroke-width:.8;stroke-dasharray:4 4}
   .sketch text{fill:#fff;font:500 12px Inter,sans-serif;letter-spacing:.08em}
   .sketch .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s ease forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
@@ -90,58 +90,51 @@
     <h1>Угнала у&nbsp;тебя Крузик на&nbsp;денёк</h1>
     <p class="sub">Не ревнуй, только фоткались</p>
 
-    <svg class="sketch" viewBox="0 0 600 236" aria-label="Скетч Крузика">
-      <!-- construction / blueprint lines -->
-      <g class="g">
-        <path d="M0 199 H600"/>
-        <path d="M130 120 V222"/><path d="M455 120 V222"/>
-        <path d="M33 150 V230"/><path d="M532 140 V230"/>
-        <path d="M300 30 V199"/>
-        <path d="M560 47 H590"/><path d="M560 199 H590"/>
-      </g>
-      <g class="l t">
-        <path d="M134 216 H451"/><path d="M134 216 l6 -3 M134 216 l6 3 M451 216 l-6 -3 M451 216 l-6 3"/>
-        <path d="M37 227 H528"/><path d="M37 227 l6 -3 M37 227 l6 3 M528 227 l-6 -3 M528 227 l-6 3"/>
-        <path d="M584 51 V195"/><path d="M584 51 l-3 6 M584 51 l3 6 M584 195 l-3 -6 M584 195 l3 -6"/>
-      </g>
-      <text x="270" y="212">2 685</text>
-      <text x="300" y="234" text-anchor="middle">4 510 ММ</text>
-      <text x="572" y="128" transform="rotate(-90 572 128)" text-anchor="middle">1 477</text>
+    <svg class="sketch" viewBox="18 92 540 228" aria-label="Скетч Крузика">
+<g class="l">
+<path class="draw" pathLength="1" d="M137 165 L220 112 Q280 101 350 100 Q420 101 470 114 Q515 128 532 150 L545 185 L548 238 Q547 254 540 262"/>
+<path class="draw" pathLength="1" d="M345 104 L314 167"/>
+<path class="draw" pathLength="1" d="M137 165 Q230 164 314 168"/>
+<path class="draw" pathLength="1" d="M322 168 L350 116 Q372 110 392 111 L398 166 Z"/>
+<path class="draw" pathLength="1" d="M404 111 Q432 112 452 118 L462 162 L404 166 Z"/>
+<path class="draw" pathLength="1" d="M458 119 Q474 124 486 134 L488 160 L467 162 Z"/>
+<path class="draw" pathLength="1" d="M330 152 Q346 146 370 150 Q374 162 366 171 L338 170 Q328 164 330 152 Z"/>
+<path class="draw" pathLength="1" d="M137 165 Q90 178 52 194"/>
+<path class="draw" pathLength="1" d="M52 194 Q130 192 218 198"/>
+<path class="draw" pathLength="1" d="M218 198 Q262 184 314 170"/>
+<path class="draw" pathLength="1" d="M70 192 Q110 176 150 166 M196 197 Q240 180 290 168"/>
+<path class="draw" pathLength="1" d="M226 203 Q380 178 546 166"/>
+<path class="draw" pathLength="1" d="M52 194 Q38 200 34 210 L31 262 Q32 282 40 290"/>
+<path class="draw" pathLength="1" d="M46 204 L140 210 L134 240 Q90 244 48 238 Z"/>
+<path class="draw" pathLength="1" d="M48 214 L138 220 M48 224 L136 230"/>
+<path class="draw" pathLength="1" d="M78 210 l10 0 l-2 4 l6 0 l-2 4 l-10 0 l2 -4 l-6 0 Z"/>
+<path class="draw" pathLength="1" d="M47 248 L107 251 L106 266 L46 263 Z"/>
+<path class="draw" pathLength="1" d="M40 268 Q90 276 150 280"/>
+<path class="draw" pathLength="1" d="M146 210 Q186 202 224 199 Q222 214 212 222 Q180 228 150 234 Q142 222 146 210 Z"/>
+<path class="draw" pathLength="1" d="M160 222 Q182 216 204 213"/>
+<path class="draw" pathLength="1" d="M160 241 L206 238 Q200 262 190 278 L160 280 Q154 262 160 241 Z"/>
+<circle class="draw" pathLength="1" cx="181" cy="268" r="6"/>
+<path class="draw" pathLength="1" d="M40 290 Q48 302 62 304 L236 300"/>
+<path class="draw" pathLength="1" d="M226 262 Q236 216 276 214 Q312 216 318 262"/>
+<ellipse class="draw" pathLength="1" cx="271" cy="272" rx="36" ry="47"/>
+<ellipse class="draw" pathLength="1" cx="273" cy="272" rx="26" ry="36"/>
+<ellipse class="draw" pathLength="1" cx="273" cy="272" rx="6" ry="8"/>
+<path class="draw" pathLength="1" d="M272.1 262.0 L270.1 239.1 M273.9 262.0 L275.9 239.1 M279.6 267.7 L294.7 258.0 M280.1 270.1 L296.5 265.7 M278.0 279.4 L289.3 296.2 M276.5 280.8 L284.6 301.0 M269.5 280.8 L261.4 301.0 M268.0 279.4 L256.7 296.2 M265.9 270.1 L249.5 265.7 M266.4 267.7 L251.3 258.0"/>
+<path class="draw" pathLength="1" d="M316 293 L476 287"/>
+<path class="draw" pathLength="1" d="M330 280 Q400 276 470 272"/>
+<path class="draw" pathLength="1" d="M468 270 Q474 214 506 212 Q536 214 542 248"/>
+<ellipse class="draw" pathLength="1" cx="501" cy="262" rx="31" ry="43"/>
+<ellipse class="draw" pathLength="1" cx="503" cy="262" rx="22" ry="33"/>
+<ellipse class="draw" pathLength="1" cx="503" cy="262" rx="5" ry="7"/>
+<path class="draw" pathLength="1" d="M502.2 252.8 L500.5 231.9 M503.8 252.8 L505.5 231.9 M508.6 258.1 L521.3 249.2 M509.0 260.2 L522.9 256.2 M507.2 268.8 L516.8 284.2 M506.0 270.1 L512.8 288.6 M500.0 270.1 L493.2 288.6 M498.8 268.8 L489.2 284.2 M497.0 260.2 L483.1 256.2 M497.4 258.1 L484.7 249.2"/>
+<path class="draw" pathLength="1" d="M316 176 Q312 220 318 262"/>
+<path class="draw" pathLength="1" d="M400 168 L404 288"/>
+<path class="draw" pathLength="1" d="M464 164 Q472 200 468 240"/>
+<path class="draw" pathLength="1" d="M392 194 L410 192 M466 184 L482 183"/>
+<path class="draw" pathLength="1" d="M528 150 Q540 158 546 176"/>
+<path class="g" d="M20 312 Q300 322 560 296"/>
+</g>
 
-      <!-- body -->
-      <g class="l">
-        <path class="draw" pathLength="1" d="M92 170 L52 170 Q36 168 34 152 L33 136 Q34 124 48 119 L118 108 Q170 100 214 96 L280 54 Q290 48 305 47 L410 48 Q432 50 448 60 L506 88 L520 90 Q528 96 528 108 L530 140 Q532 162 518 170 L495 170 A40 40 0 0 0 415 170 L170 170 A40 40 0 0 0 90 170 Z"/>
-        <!-- greenhouse -->
-        <path class="draw" pathLength="1" d="M222 100 L282 60 Q290 55 302 55 L405 55 Q425 57 440 66 L478 92 Q470 95 455 95 Z"/>
-        <path class="draw" pathLength="1" d="M338 55 L342 98"/>
-        <path class="draw" pathLength="1" d="M416 56 L430 96"/>
-        <path class="draw" pathLength="1" d="M424 58 L440 96"/>
-        <!-- doors & lines -->
-        <path class="draw t" pathLength="1" d="M206 101 Q204 140 210 170"/>
-        <path class="draw t" pathLength="1" d="M342 99 L345 170"/>
-        <path class="draw t" pathLength="1" d="M440 97 Q452 118 432 140"/>
-        <path class="draw" pathLength="1" d="M48 124 Q280 110 526 102"/>
-        <path class="draw t" pathLength="1" d="M178 152 Q300 146 410 147"/>
-        <path class="draw t" pathLength="1" d="M296 117 h20 M408 113 h18"/>
-        <!-- mirror -->
-        <path class="draw" pathLength="1" d="M226 101 Q220 90 233 88 L245 92 Q247 100 236 102 Z"/>
-        <!-- headlight / front -->
-        <path class="draw" pathLength="1" d="M40 122 L110 110 Q104 124 86 128 L44 132 Z"/>
-        <path class="draw t" pathLength="1" d="M36 139 L70 137 M36 146 L64 144"/>
-        <circle class="draw t" pathLength="1" cx="50" cy="157" r="4"/>
-        <!-- taillight -->
-        <path class="draw" pathLength="1" d="M500 90 L526 98 L527 116 Q512 112 496 100 Z"/>
-        <path class="draw t" pathLength="1" d="M520 150 L531 150"/>
-        <!-- wheels -->
-        <g transform="translate(130 168)">
-          <circle class="draw" pathLength="1" r="31"/><circle class="draw t" pathLength="1" r="22"/><circle class="draw t" pathLength="1" r="5"/>
-          <path class="draw t" pathLength="1" d="M0 -6 V-21 M5.7 -1.9 L20 -6.5 M3.5 4.9 L12.3 17 M-3.5 4.9 L-12.3 17 M-5.7 -1.9 L-20 -6.5"/>
-        </g>
-        <g transform="translate(455 168)">
-          <circle class="draw" pathLength="1" r="31"/><circle class="draw t" pathLength="1" r="22"/><circle class="draw t" pathLength="1" r="5"/>
-          <path class="draw t" pathLength="1" d="M0 -6 V-21 M5.7 -1.9 L20 -6.5 M3.5 4.9 L12.3 17 M-3.5 4.9 L-12.3 17 M-5.7 -1.9 L-20 -6.5"/>
-        </g>
-      </g>
     </svg>
 
     <div class="model"><span>Chevrolet Cruze · хэтчбек</span><span>Крузик</span></div>
